@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Love Story | Valentine 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<style>
+:root {
+--dusty-rose: #D88CA3;
+--champagne: #F7E7CE;
+--burgundy: #66101F;
+--soft-blush: #FAD0D8;
+}
+
+body {
+background-color: var(--champagne);
+font-family: 'Playfair Display', serif;
+margin: 0; padding: 0;
+display: flex; flex-direction: column; align-items: center;
+min-height: 100vh; overflow-x: hidden; color: var(--burgundy);
+}
+
+/* --- Falling Hearts Background --- */
+#heart-container {
+position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+pointer-events: none; z-index: 0;
+}
+.heart {
+position: absolute; color: var(--dusty-rose);
+opacity: 0.5; animation: fall linear forwards;
+}
+@keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+
+/* --- Layout --- */
+.container {
+z-index: 10; width: 90%; max-width: 900px;
+padding: 40px 10px; display: flex; flex-direction: column; align-items: center;
+}
+
+.glass-card {
+background: rgba(255, 255, 255, 0.25);
+backdrop-filter: blur(12px);
+padding: 30px; border-radius: 30px;
+border: 1px solid rgba(255, 255, 255, 0.3);
+text-align: center; margin-bottom: 30px; width: 100%;
+box-sizing: border-box; box-shadow: 0 10px 32px rgba(0, 0, 0, 0.05);
+}
+
+/* --- Header/Typewriter --- */
+.typewriter {
+font-size: 2rem; font-weight: bold; overflow: hidden;
+border-right: .15em solid var(--dusty-rose); white-space: nowrap;
+margin: 0 auto 20px; animation: typing 3s steps(30, end), blink .75s step-end infinite;
+}
+@keyframes typing { from { width: 0 } to { width: 100% } }
+@keyframes blink { from, to { border-color: transparent } 50% { border-color: var(--dusty-rose) } }
+
+/* --- Modern Video Grid --- */
+.video-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+gap: 15px; margin-top: 20px;
+}
+
+.video-wrapper {
+position: relative; padding-bottom: 56.25%; height: 0;
+border-radius: 15px; overflow: hidden; background: #000;
+box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.video-wrapper iframe {
+position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;
+}
+
+/* --- Interactive Buttons --- */
+.btn-group { position: relative; height: 60px; margin-top: 20px; }
+
+button {
+padding: 12px 35px; font-size: 1.1rem; border: none;
+border-radius: 50px; cursor: pointer; font-family: 'Playfair Display', serif;
+transition: 0.3s;
+}
+
+#yesBtn {
+background: var(--dusty-rose); color: white;
+animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+0% { transform: scale(1); }
+50% { transform: scale(1.05); box-shadow: 0 0 20px rgba(216, 140, 163, 0.6); }
+100% { transform: scale(1); }
+}
+
+#noBtn { background: white; color: var(--burgundy); position: absolute; left: 160px; }
+
+.love-note {
+font-family: 'Great Vibes', cursive; font-size: 1.8rem; line-height: 1.4;
+}
+</style>
+</head>
+<body>
+
+<div id="heart-container"></div>
+
+<div class="container">
+<div class="glass-card" id="main-card">
+<div class="typewriter">Will you be my Valentine?</div>
+<div class="btn-group">
+<button id="yesBtn" onclick="celebrate()">Yes!</button>
+<button id="noBtn">No</button>
+</div>
+</div>
+
+<div class="glass-card">
+<h2 style="font-family: 'Great Vibes', cursive; font-size: 2.8rem; margin-top: 0;">Our Moments</h2>
+<div class="video-grid">
+<div class="video-wrapper"><iframe src="https://streamable.com/e/t019hl"></iframe></div>
+<div class="video-wrapper"><iframe src="https://streamable.com/e/2ztpvi"></iframe></div>
+<div class="video-wrapper"><iframe src="https://streamable.com/e/l1za5a"></iframe></div>
+<div class="video-wrapper"><iframe src="https://streamable.com/e/mucelz"></iframe></div>
+<div class="video-wrapper"><iframe src="https://streamable.com/e/yr7w2q"></iframe></div>
+</div>
+</div>
+
+<div class="glass-card">
+<p class="love-note">
+"Five videos, a thousand memories, and one incredible person.<br>
+Thank you for being my favorite part of every day."
+</p>
+</div>
+</div>
+
+<script>
+// Hearts Logic
+function createHeart() {
+const container = document.getElementById('heart-container');
+const heart = document.createElement('div');
+heart.classList.add('heart');
+heart.innerText = ['❤️', '🌸', '💕', '✨'][Math.floor(Math.random() * 4)];
+heart.style.left = Math.random() * 100 + "vw";
+const duration = Math.random() * 3 + 4;
+heart.style.animationDuration = duration + "s";
+heart.style.fontSize = Math.random() * 15 + 15 + "px";
+container.appendChild(heart);
+setTimeout(() => { heart.remove(); }, duration * 1000);
+}
+setInterval(createHeart, 450);
+
+// Runaway "No" Button
+const noBtn = document.getElementById('noBtn');
+noBtn.addEventListener('mouseover', () => {
+const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+noBtn.style.position = 'fixed';
+noBtn.style.left = x + 'px';
+noBtn.style.top = y + 'px';
+noBtn.style.zIndex = '1000';
+});
+
+// The Celebration
+function celebrate() {
+confetti({
+particleCount: 250,
+spread: 100,
+origin: { y: 0.6 },
+colors: ['#D88CA3', '#66101F', '#F7E7CE']
+});
+document.getElementById('main-card').innerHTML = `
+<h1 style="font-family: 'Great Vibes', cursive; font-size: 3.5rem; margin: 0;">It's a Date! ❤️</h1>
+<p>Happy Valentine's Day!</p>
+`;
+}
+</script>
+</body>
+</html>
